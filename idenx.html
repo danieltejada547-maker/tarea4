@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agenda en React</title>
+
+  <!-- React y ReactDOM desde CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel para poder usar JSX en un HTML -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 30px;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+    }
+    .agenda-container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 420px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 5px 0;
+    }
+    input {
+      width: 98%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .contacto {
+      background: #e9ecef;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+    .contacto strong {
+      color: #007bff;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>Agenda en React</h1>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    function App() {
+      const [nombre, setNombre] = React.useState("");
+      const [telefono, setTelefono] = React.useState("");
+      const [contactos, setContactos] = React.useState([]);
+
+      const agregarContacto = () => {
+        if (nombre.trim() === "" || telefono.trim() === "") {
+          alert("Debes completar los dos campos.");
+          return;
+        }
+
+        const nuevo = { nombre, telefono };
+        setContactos([...contactos, nuevo]);
+
+        setNombre("");
+        setTelefono("");
+      };
+
+      return (
+        <div className="agenda-container">
+          <h2>Agregar Contacto</h2>
+
+          <input
+            type="text"
+            placeholder="Nombre"
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+          />
+
+          <input
+            type="text"
+            placeholder="Teléfono"
+            value={telefono}
+            onChange={(e) => setTelefono(e.target.value)}
+          />
+
+          <button onClick={agregarContacto}>Guardar</button>
+
+          <h2>Contactos Guardados</h2>
+
+          {contactos.map((c, i) => (
+            <div key={i} className="contacto">
+              <strong>{c.nombre}</strong><br />
+              {c.telefono}
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+
+  </script>
+
+</body>
+</html>
